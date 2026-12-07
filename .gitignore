@@ -1,0 +1,10 @@
+frames/
+*.wav
+*.mp4
+__pycache__/
+
+# arquivos automáticos do plugin Ruflo (memória e registros locais)
+.claude-flow/
+.swarm/
+.claude/.proven-config-version
+.claude/proven-config.json

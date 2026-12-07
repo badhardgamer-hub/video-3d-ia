@@ -1,0 +1,8 @@
+Motor dos vídeos "E se...?" (personagem 2D + cenário 3D three.js r160)
+- web/index.html = cat base.js extras.js shots.js (base: helpers, espaço 3D/Terra, personagem bean() com fantasias via opções
+  roman/teacher/safari/nemes/suit/helmet/collar/crook/shield/chalk/mapRoll; extras: céu dinâmico; shots: cenas do vídeo).
+- shots.js mais recente = vídeo 15 (zero). exemplo_roma_shots.js = vídeo 14 (formato história).
+- render.mjs: node render.mjs <pasta_saida> "0-N"  (Playwright Chromium com SwiftShader; ajustar o caminho do index.html)
+- audio.py: música + efeitos a -6 dB da voz; depois ffmpeg: volume para -14 LUFS + alimiter limit=0.70; libx264 crf 17, aac 192k.
+- QA obrigatório: freezedetect=n=-60dB:d=0.5 e blackdetect=d=0.1:pix_th=0.10 sem nenhum resultado; sem fade para preto no fim.
+- Legendas palavra por palavra: tempos pelas pausas (silencedetect -36 dB, d 0.09), peso por vogais.
