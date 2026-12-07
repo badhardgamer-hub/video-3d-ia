@@ -15,7 +15,7 @@ import { audio } from './audio.js';
 import { Shop } from './shop.js';
 import { Particles } from './particles.js';
 
-const FEATURES = { powers: false, shop: false }; // etapa 2: versão simples
+const FEATURES = { powers: true, shop: true };
 
 // ---------- 3D básico ----------
 const app = document.getElementById('app');
@@ -42,6 +42,8 @@ world.warmup();
 const cyc = new Cyclist(); scene.add(cyc.root);
 const fiscal = new Fiscal(); scene.add(fiscal.root);
 const fx = new Particles(scene);
+const shield = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, 1), new THREE.MeshBasicMaterial({ color: 0x7fb8ff, transparent: true, opacity: 0.18, depthWrite: false, blending: THREE.AdditiveBlending }));
+shield.scale.set(0.8, 1, 1.1); shield.position.y = 0.95; cyc.root.add(shield); shield.visible = false;
 
 // ---------- estado ----------
 const G = { state: 'menu', t: 0, speed: 0, coins: 0, score: 0, diff: 0, shake: 0, time: 0, camBlend: 1, dieT: 0, reason: '', tuto: 0 };
@@ -115,6 +117,7 @@ function jump() {
   if (!(P.grounded || P.coyote > 0)) return;
   P.vy = PW.mola > 0 ? SPRING_V : JUMP_V; P.grounded = false; P.coyote = 0; P.duck = 0;
   audio.play(PW.mola > 0 ? 'spring' : 'jump');
+  if (PW.mola > 0) fx.burst(P.x, P.y + 0.2, -P.s, 0x2ecc71, 10);
 }
 function duck() {
   if (G.state !== 'playing') return;
@@ -152,7 +155,7 @@ function handleHit({ type, o }) {
   if (P.invul > 0) return;
   if (type === 'crash') {
     if (PW.capacete) {
-      PW.capacete = false; ui.power(null); P.invul = 1.6; G.shake = 0.5; audio.play('helmet');
+      PW.capacete = false; ui.power(null); P.invul = 1.6; world.launch(o, Math.sign(o.x - P.x) || 1); G.shake = 0.5; audio.play('helmet');
       ui.toast('O capacete te salvou!'); fx.burst(P.x, P.y + 1.4, -P.s, 0x3b82f6, 18); return;
     }
     return die('crash');
@@ -167,7 +170,7 @@ function handleHit({ type, o }) {
 function bump() {
   G.shake = Math.max(G.shake, 0.35); audio.play('bump');
   if (F.warn > 0) return die('caught');
-  F.warn = 7; ui.toast('Cuidado! O fiscal está na sua cola!'); audio.play('whistle');
+  F.warn = 7; F.gap = Math.min(F.gap, 9); ui.toast('Cuidado! O fiscal está na sua cola!'); audio.play('whistle');
 }
 function givePower(type) {
   audio.play('power'); fx.burst(P.x, P.y + 1.2, -P.s - 0.5, 0xffffff, 20);
@@ -176,7 +179,8 @@ function givePower(type) {
   if (type === 'turbo') PW.mola = 0; if (type === 'mola') PW.turbo = 0;
 }
 function die(reason) {
-  G.state = 'dying'; G.dieT = 0; G.reason = reason; G.shake = 0.7; F.warn = 0;
+  G.state = 'dying'; G.dieT = 0; G.reason = reason; G.shake = 0.7; F.warn = 0; ui.hideToast(); ui.tuto(false);
+  if (reason === 'caught') F.gap = Math.min(F.gap, 4);
   audio.play(reason === 'caught' ? 'caught' : 'crash'); audio.music('stop');
   fx.burst(P.x, P.y + 1, -P.s - 0.6, 0xffffff, 14);
 }
@@ -246,17 +250,18 @@ function updateCamera(dt) {
   }
   camera.position.copy(_pos); camera.lookAt(_look);
   sky.position.copy(camera.position);
-  sun.position.set(P.x + 7, P.y + 18, -P.s + 5); sun.target.position.set(P.x, P.y, -P.s - 5);
+  sun.position.set(P.x + 4, P.y + 20, -P.s + 1); sun.target.position.set(P.x, P.y, -P.s - 4);
 }
 
 // ---------- tamanho da tela ----------
+let baseFov = 65;
 function resize() {
   const w = app.clientWidth, h = app.clientHeight;
   renderer.setPixelRatio(maxDPR); renderer.setSize(w, h, false);
   const aspect = w / h; camera.aspect = aspect;
   // mantém a mesma largura de visão em telas mais finas ou mais largas
   const hfov = 41 * Math.PI / 180;
-  camera.fov = Math.min(82, Math.max(55, 2 * Math.atan(Math.tan(hfov / 2) / aspect) * 180 / Math.PI));
+  baseFov = camera.fov = Math.min(82, Math.max(55, 2 * Math.atan(Math.tan(hfov / 2) / aspect) * 180 / Math.PI));
   camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize); resize();
@@ -284,9 +289,10 @@ function frame(now) {
       pitch: P.grounded ? 0 : Math.max(-0.15, Math.min(0.3, P.vy * 0.022)), crash: G.state === 'dying',
     });
     // fiscal
-    const fTarget = G.state === 'dying' ? 1.4 : (F.warn > 0 || (active && G.t < 2.2)) ? 2.6 : 45;
+    const fTarget = G.state === 'dying' ? 1.2 : (F.warn > 0 || (active && G.t < 2.2)) ? 2.2 : 45;
     F.gap += (fTarget - F.gap) * Math.min(1, dt * (fTarget < F.gap ? 2.2 : 0.7));
-    F.x += (P.x - F.x) * Math.min(1, dt * 4);
+    const side = P.lane === 2 ? -1 : 1; // corre um pouco de lado para não tapar o ciclista
+    F.x += (P.x + side * (G.state === 'dying' ? 0.6 : 1.0) - F.x) * Math.min(1, dt * 4);
     fiscal.root.visible = active && F.gap < 30;
     fiscal.root.position.set(F.x, 0, -(P.s - F.gap));
     if (fiscal.root.visible) fiscal.update(dt, G.state === 'dying' ? 6 : G.speed, G.time);
@@ -294,6 +300,10 @@ function frame(now) {
   }
   cyc.root.position.set(P.x, P.y, -P.s);
   cyc.root.visible = !(P.invul > 0 && Math.floor(G.time * 14) % 2 === 0);
+  shield.visible = PW.capacete && G.state === 'playing'; if (shield.visible) { shield.rotation.y += dt; shield.material.opacity = 0.14 + Math.sin(G.time * 6) * 0.05; }
+  // Turbo: câmera abre um pouco para dar sensação de velocidade
+  const fovT = baseFov + (PW.turbo > 0 && G.state === 'playing' ? 9 : 0);
+  if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov += (fovT - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
   updateCamera(dt);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -302,4 +312,4 @@ goMenu();
 requestAnimationFrame(frame);
 
 // ganchos para testes automáticos
-window.__pf = { G, P, F, PW, world, startRun, changeLane, jump, duck, givePower, goMenu, openShop };
+window.__pf = { renderer, G, P, F, PW, world, save, shop, ui, startRun, changeLane, jump, duck, givePower, goMenu, openShop };

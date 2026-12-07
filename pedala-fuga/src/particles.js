@@ -26,7 +26,7 @@ export class Particles {
     }
   }
   trail(x, y, z) {
-    this.add(x, y, z, (Math.random() - 0.5) * 0.8, Math.random() * 0.8, 8 + Math.random() * 4, 0.35, 1.6, Math.random() < 0.5 ? 0xff7a00 : 0xffd23f, -2);
+    this.add(x, y, z, (Math.random() - 0.5) * 0.8, Math.random() * 1.2, Math.random() * 1.5, 0.22, 1.1, Math.random() < 0.5 ? 0xff7a00 : 0xffd23f, -2);
   }
   clear() { this.list.length = 0; this.mesh.count = 0; }
   update(dt) {

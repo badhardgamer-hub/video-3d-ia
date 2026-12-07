@@ -108,7 +108,13 @@ export class UI {
     const el = this.$('toast'); el.textContent = msg; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
     clearTimeout(this.toastT); this.toastT = setTimeout(() => el.classList.remove('show'), dur * 1000);
   }
-  tuto(show) { this.$('tuto').classList.toggle('hidden', !show); }
+  hideToast() { clearTimeout(this.toastT); this.$('toast').classList.remove('show'); }
+  tuto(show) {
+    if (show && !this.tutoSet) {
+      this.tutoSet = true;
+      if (matchMedia('(pointer: fine)').matches && !('ontouchstart' in window))
+        this.$('tuto').innerHTML = '<div>← → trocar de faixa</div><div>↑ ou espaço: pular · ↓ abaixar · P: pausar</div>';
+    } this.$('tuto').classList.toggle('hidden', !show); }
   over(d) {
     this.$('overTitle').textContent = d.title;
     this.$('oScore').textContent = d.score; this.$('oCoins').textContent = d.coins;
