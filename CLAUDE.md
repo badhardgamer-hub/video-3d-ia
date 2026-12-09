@@ -11,7 +11,7 @@ Responda sempre em **português do Brasil**. O dono da página não é programad
 ## Personagem: MARCUS
 - Sempre se chama **Marcus**. Muda só a profissão e a fantasia conforme a história.
 - Estilo 2D "bean": cabeça redonda, 3 fios de cabelo, olhos grandes, contorno escuro `#190f26`, pele `#f2b27a`, camisa vermelha `#e5483b` e calça azul `#2d4fa5` quando sem fantasia.
-- Fantasias já prontas no motor (opções da função `bean()`): `roman` + `shield` (soldado romano), `teacher` + `chalk` (professor), `safari` + `mapRoll` (explorador), `nemes` + `collar` + `crook` (faraó), `suit` + `helmet` (astronauta), `zap` (choque elétrico).
+- Fantasias já prontas no motor (opções da função `bean()`): `roman` + `shield` (soldado romano), `teacher` + `chalk` (professor), `safari` + `mapRoll` (explorador), `nemes` + `collar` + `crook` (faraó), `suit` + `helmet` (astronauta), `zap` (choque elétrico), `tunic` + `headcloth` + `sandals` + `mallet`/`plank` (carpinteiro do séc. 1).
 - Narração apresenta: "Hoje, você é Marcus, um [profissão]…". Na tela: selo "MARCUS" + profissão.
 
 ## Formato do vídeo ("E se você estivesse lá?")
@@ -48,7 +48,8 @@ Responda sempre em **português do Brasil**. O dono da página não é programad
 - Codificar: `ffmpeg -framerate 30 -i frames/f%05d.jpg -i mix.wav ... -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k`.
 
 ## Vídeos já feitos
-Terra parasse de girar · Sol sumisse · Terra com anéis · Gelo derretesse · Gravidade metade · Terra sem inclinação · Oxigênio 35% · Ar sumisse 5 s · Terra 10× mais rápida · Buraco atravessando a Terra · Duas Luas · Egito com eletricidade · Pangeia · Roma nunca caiu · Zero não existisse.
+Terra parasse de girar · Sol sumisse · Terra com anéis · Gelo derretesse · Gravidade metade · Terra sem inclinação · Oxigênio 35% · Ar sumisse 5 s · Terra 10× mais rápida · Buraco atravessando a Terra · Duas Luas · Egito com eletricidade · Pangeia · Roma nunca caiu · Zero não existisse · Brasil holandês · Jerusalém no tempo de Jesus.
+O histórico com datas fica em `progresso.md`; as cenas de cada vídeo ficam em `motor/temas/`.
 
 ## Próximos temas (em ordem)
 1. Brasil colonizado pela Holanda – navegador holandês do séc. 17
