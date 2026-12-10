@@ -32,6 +32,14 @@ Ideia central: **uma tragédia/situação que PIORA sem parar, vivida na pele pe
 - Temas bíblicos: com respeito (sem polêmicas sobre Jesus ou Deus; não desenhar o rosto de Jesus). **REGRA DO DONO: Jerusalém (09/12) teve só 5 views. Se o próximo bíblico (Manuscritos do Mar Morto) também for mal, tirar todos os temas bíblicos da lista.**
 
 ## Visual (regras fixas)
+- **MOTOR TURBINADO (obrigatório desde 10/12/2026)**: montar com `cat base.js extras.js turbo.js temas/<tema>.js > web/index.html`.
+  - `turboScene(cena,{sol,nevoa,densidade,area})` em toda cena 3D (luz suave, sombras macias, névoa, materiais realistas, sem contorno preto no 3D).
+  - Renderizar com `turboBlit(cena,cam,{s,bloom,blur,tremor,cor,corForca})` em vez de `blit` (brilho, fundo desfocado em closes com `blur` 4–8, tremor em impactos, cor da cena: azul na água, laranja no fogo, vermelho no impacto).
+  - Efeitos prontos: `fumaca()`, `poeira()`, `destrocos()`, `agua()`, `onda()`, `cidadeBlocos({rua})`, `terraReal()` (usar no lugar do globo de desenho nas cenas de espaço).
+  - `marcusNoChao([x,0,z],cam,.5,10)` dá x, y e escala para o Marcus pisar no chão 3D.
+  - Marcus ganhou poses: `arms:'run'` + `run:2.4` (correndo, pernas e corpo), `arms:'cover'`, `'point'`, `'swim'`, `'brace'`, `kick:1` (chute). Use `lean` para queda/giro.
+  - Exemplo completo: `motor/temas/demo_turbo.js` (cidade, onda, Marcus correndo, Terra realista, contador).
+  - Velocidade: ~0,4 s por quadro na nuvem (50 s de vídeo ≈ 10 min de render).
 - **Personagem 2D + cenário 3D** (three.js r160). Chão de grama/areia/pedra, nunca azul parecendo mar.
 - Um cenário/ângulo novo a cada 3–5 s, close-ups nos momentos fortes, **câmera sempre em movimento**.
 - **Legenda palavra por palavra** embaixo (y≈1780; y≈1480 nas cenas de espaço), palavra falada em amarelo `#ffd23f`, contorno preto. Tempos tirados das pausas da voz (`silencedetect` -36 dB, d=0.09) e divididos por número de vogais.
