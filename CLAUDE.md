@@ -35,7 +35,7 @@ Ideia central: **uma tragédia/situação que PIORA sem parar, vivida na pele pe
 - **MOTOR TURBINADO (obrigatório desde 10/12/2026)**: montar com `cat base.js extras.js turbo.js temas/<tema>.js > web/index.html`.
   - `turboScene(cena,{sol,nevoa,densidade,area})` em toda cena 3D (luz suave, sombras macias, névoa, materiais realistas, sem contorno preto no 3D).
   - Renderizar com `turboBlit(cena,cam,{s,bloom,blur,tremor,cor,corForca})` em vez de `blit` (brilho, fundo desfocado em closes com `blur` 4–8, tremor em impactos, cor da cena: azul na água, laranja no fogo, vermelho no impacto).
-  - Efeitos prontos: `fumaca()`, `poeira()`, `destrocos()`, `agua()`, `onda()`, `cidadeBlocos({rua})`, `terraReal()` (usar no lugar do globo de desenho nas cenas de espaço).
+  - Efeitos prontos: `fumaca()`, `poeira()`, `destrocos()`, `agua()`, `onda()`, `cidadeBlocos({rua})`, `terraReal()` (usar no lugar do globo de desenho nas cenas de espaço). **O dono prefere a Terra com FOTO REAL** (como no vídeo da Holanda): se `motor/web/terra.jpg` não existir, baixe a NASA Blue Marble (domínio público, equiretangular 2:1, ~4096×2048) e, se der, as nuvens (`terra_nuvens.png`) e as luzes da noite (`terra_noite.jpg`) para `motor/web/` e faça commit — o `terraReal()` usa a foto sozinho; sem ela, cai na versão desenhada por código.
   - `marcusNoChao([x,0,z],cam,.5,10)` dá x, y e escala para o Marcus pisar no chão 3D.
   - Marcus ganhou poses: `arms:'run'` + `run:2.4` (correndo, pernas e corpo), `arms:'cover'`, `'point'`, `'swim'`, `'brace'`, `kick:1` (chute). Use `lean` para queda/giro.
   - Exemplo completo: `motor/temas/demo_turbo.js` (cidade, onda, Marcus correndo, Terra realista, contador).

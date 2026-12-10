@@ -13,7 +13,7 @@ const p=await b.newPage({viewport:{width:1080,height:1920}});
 p.on('pageerror',e=>console.log('PAGEERR',e.message));
 p.on('console',m=>{const t=m.text();if(/error|Error/.test(t))console.log('C:',t)});
 await p.goto('file://'+(process.env.PAGE||process.cwd()+'/web/index.html'));
-await p.waitForFunction(()=>window.ready===true,{timeout:60000});
+await p.waitForFunction(()=>window.ready===true&&!(window._pend>0),{timeout:120000});
 const t0=Date.now();let n=0;
 for(const f of frames){
   const fn=`${outDir}/f${String(f).padStart(5,'0')}.jpg`;

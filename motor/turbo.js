@@ -115,6 +115,13 @@ function terraReal(raio=1.25){const Wt=1024,Ht=512;const n=_noise2(7),nc=_noise2
   const terra=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:tx(c),roughness:.75,emissive:'#ffffff',emissiveMap:tx(nl),emissiveIntensity:0}));g.add(terra);
   const nuv=new THREE.Mesh(SPH(raio*1.012,96),new THREE.MeshStandardMaterial({map:tx(cl2),transparent:true,depthWrite:false,roughness:1}));g.add(nuv);
   const atm=new THREE.Sprite(new THREE.SpriteMaterial({map:PUFF,color:'#4f9dff',transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));atm.scale.set(raio*2.9,raio*2.9,1);atm.renderOrder=-1;g.add(atm);
+  /* FOTO REAL da Terra (preferida): coloque motor/web/terra.jpg (NASA Blue Marble, domínio público, equiretangular 2:1)
+     e, se quiser, motor/web/terra_nuvens.png / terra_noite.jpg. Se não existir, fica a versão desenhada por código. */
+  window._pend=(window._pend||0)+1;new THREE.TextureLoader().load('terra.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;terra.material.map=t;terra.material.needsUpdate=true;
+      nuv.visible=false;window._pend--;
+      window._pend++;new THREE.TextureLoader().load('terra_nuvens.png',c=>{nuv.material.map=c;nuv.material.needsUpdate=true;nuv.visible=true;window._pend--},undefined,()=>{window._pend--});
+      window._pend++;new THREE.TextureLoader().load('terra_noite.jpg',n=>{n.colorSpace=THREE.SRGBColorSpace;terra.material.emissiveMap=n;terra.material.needsUpdate=true;window._pend--},undefined,()=>{window._pend--})},
+    undefined,()=>{window._pend--});
   g.rotation.z=23.4*Math.PI/180;g.update=(s,luzesNoite=.0)=>{terra.rotation.y=s*.15;nuv.rotation.y=s*.19;terra.material.emissiveIntensity=luzesNoite};return g}
 /* ---- Marcus pisando no chão 3D ---- */
 function marcusNoChao(p3,cam,sc0=1,dist0=10){const v=new THREE.Vector3(...p3);const [x,y]=projScr(v,cam);const d=cam.position.distanceTo(v);return{x,y,sc:sc0*dist0/Math.max(.5,d)}}
