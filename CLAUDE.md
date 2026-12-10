@@ -3,7 +3,7 @@
 Responda sempre em **português do Brasil**. O dono da página não é programador: explique de forma simples e direta.
 
 ## A página
-- Instagram **@ofc_e_se**, Reels verticais de ~35–45 s sobre realidades alternativas (ciência, história, matemática, geografia e, de vez em quando, temas bíblicos/históricos com respeito).
+- Instagram **@ofc_e_se**, Reels verticais de ~40–60 s sobre realidades alternativas (ciência, história, matemática, geografia e, de vez em quando, temas bíblicos/históricos com respeito).
 - Bio atual: "🌌 E se você estivesse lá? / 🌀 Viaje para mundos alternativos em 40 segundos / 📅 Novo vídeo toda seg, qua e sex / 👉 Siga e escolha o próximo nos comentários".
 - Meta atual: **50 seguidores até 06/01/2027** (eram 10 em 06/12/2026). Metas semanais: 20 (13/12), 30 (20/12), 40 (27/12), 50 (06/01). Mínimo aceitável: 30.
 - Postagem: segunda, quarta e sexta. Sugestão: postar o mesmo vídeo também no TikTok e YouTube Shorts.
@@ -14,15 +14,22 @@ Responda sempre em **português do Brasil**. O dono da página não é programad
 - Fantasias já prontas no motor (opções da função `bean()`): `roman` + `shield` (soldado romano), `teacher` + `chalk` (professor), `safari` + `mapRoll` (explorador), `nemes` + `collar` + `crook` (faraó), `suit` + `helmet` (astronauta), `zap` (choque elétrico), `tunic` + `headcloth` + `sandals` + `mallet`/`plank` (carpinteiro do séc. 1).
 - Narração apresenta: "Hoje, você é Marcus, um [profissão]…". Na tela: selo "MARCUS" + profissão.
 
-## Formato do vídeo ("E se você estivesse lá?")
-1. **0–3 s gancho**: pergunta na tela desde o 1º quadro (Terra 3D no espaço).
-2. **~7 s cenário**: "Hoje, você é Marcus…".
-3. **~15 s história e problemas**.
-4. **Frase de SUSPENSE** antes da revelação (ex.: "Mas um homem mudou tudo… e quase ninguém lembra o nome dele.").
-5. **~8 s revelação** surpreendente.
-6. **Pergunta final + convite**: "Segue a página pro próximo E se!" com selo "SEGUE PRO PRÓXIMO E SE" e Marcus acenando.
-- Texto com ~85–100 palavras. Fatos conferidos na web; o que é imaginação fica claro ("neste mundo", "imagine"). Nada de exagero científico.
-- Temas bíblicos: com respeito, mostrando história/arqueologia/cotidiano; sem polêmicas sobre Jesus ou Deus; não desenhar o rosto de Jesus.
+## Formato do vídeo (NOVO desde 10/12/2026 — inspirado no canal @sixse.ver, vídeos com 50–380 mil views)
+Ideia central: **uma tragédia/situação que PIORA sem parar, vivida na pele pelo Marcus, com um CONTADOR no topo**.
+1. **CONTADOR fixo no topo do 1º ao último quadro** — função `hud()` do motor. Um número ligado à hipótese que vai mudando
+   até o clímax, com status embaixo mudando de cor (verde NORMAL → amarelo/laranja → vermelho IMPACTO).
+   Ex.: "DISTÂNCIA DO ASTEROIDE 1.000.000 km → 0 km", "ALTURA DA ONDA 0 m → 300 m", "DURAÇÃO DO DIA 24 h → 2,4 h".
+   O número tem que ser real/coerente (conferido na web).
+2. **0–2 s gancho**: pergunta na tela (`frase()` grande) + contador já visível + Marcus fazendo algo normal; o problema começa já no 2º segundo.
+3. "Hoje, você é Marcus, um [profissão]…" em UMA frase rápida (não mais 7 s de apresentação).
+4. **Escalada**: cada cena 3–5 s PIOR que a anterior. Sem aula, sem explicação longa: mostrar acontecendo.
+5. **Marcus vive a ação**: corre, cai, é arrastado, se esconde, reage com medo/humor. Gritos grandes com `shout()` ("AAAII!", "SOCORRO!") 2–3 vezes por vídeo. Uma piada/objeto que volta no final (callback).
+6. **Texto curto**: uma frase por cena com `frase(l1,l2,...)` no alto (palavra-chave em amarelo na 2ª linha) + legenda embaixo palavra por palavra continua.
+7. **Final com ESCOLHA**: `escolha('E você, ia fugir','ou ia ficar?',s,t0)` — pergunta de duas opções fáceis de responder + "COMENTA ↓" + "Segue @ofc_e_se pro próximo E se". Depois o encerramento com Marcus acenando.
+- Duração 40–60 s (pode passar se a escalada segurar). Texto ~110–150 palavras, frases curtas.
+- Fatos conferidos na web; o que é imaginação fica claro. Nada de exagero científico (o contador também).
+- Temas preferidos: catástrofe, sobrevivência, espaço, natureza extrema. História só se tiver perigo/ação.
+- Temas bíblicos: com respeito (sem polêmicas sobre Jesus ou Deus; não desenhar o rosto de Jesus). **REGRA DO DONO: Jerusalém (09/12) teve só 5 views. Se o próximo bíblico (Manuscritos do Mar Morto) também for mal, tirar todos os temas bíblicos da lista.**
 
 ## Visual (regras fixas)
 - **Personagem 2D + cenário 3D** (three.js r160). Chão de grama/areia/pedra, nunca azul parecendo mar.
@@ -41,7 +48,7 @@ Responda sempre em **português do Brasil**. O dono da página não é programad
 - No alto: selo vermelho "E SE…?" e título curto em 2 linhas (linha 1 branca, linha 2 amarela, contorno preto grosso), ex.: "SEM / ZERO?", "ROMA NUNCA / CAIU?". Tudo dentro da faixa y 240–1680 (o grid do Instagram corta em 3:4). Cada capa com cor/cenário diferentes.
 
 ## Motor (pasta `motor/`)
-- `base.js` (funções, espaço 3D, Terra, personagem `bean()` e fantasias), `extras.js` (céu dinâmico), `shots.js` (cenas do último vídeo, "zero"), `exemplo_roma_shots.js` (vídeo de Roma, formato história).
+- `base.js` (funções; elementos novos: `hud()` contador, `shout()` grito, `frase()` frase curta, `escolha()` final com pergunta de duas opções, espaço 3D, Terra, personagem `bean()` e fantasias), `extras.js` (céu dinâmico), `shots.js` (cenas do último vídeo, "zero"), `exemplo_roma_shots.js` (vídeo de Roma, formato história).
 - Montar a página: `cat base.js extras.js shots.js > web/index.html` (com `three.min.js` em `web/`).
 - Renderizar: `node render.mjs <pasta> "0-N"` (Playwright Chromium com `--use-angle=swiftshader`; ajuste o caminho do index.html dentro do arquivo). Cada quadro sai de `window.renderFrame(f)`.
 - `audio.py`: gera música + efeitos e mixa com a voz.
@@ -51,15 +58,16 @@ Responda sempre em **português do Brasil**. O dono da página não é programad
 Terra parasse de girar · Sol sumisse · Terra com anéis · Gelo derretesse · Gravidade metade · Terra sem inclinação · Oxigênio 35% · Ar sumisse 5 s · Terra 10× mais rápida · Buraco atravessando a Terra · Duas Luas · Egito com eletricidade · Pangeia · Roma nunca caiu · Zero não existisse · Brasil holandês · Jerusalém no tempo de Jesus.
 O histórico com datas fica em `progresso.md`; as cenas de cada vídeo ficam em `motor/temas/`.
 
-## Próximos temas (em ordem)
-1. Brasil colonizado pela Holanda – navegador holandês do séc. 17
-2. Jerusalém no tempo de Jesus – carpinteiro do séc. 1
-3. Dinossauros não extintos – paleontólogo
-4. O mundo inteiro com a mesma língua – turista
-5. Manuscritos do Mar Morto nunca encontrados – pastor de ovelhas
-6. Dinheiro não existisse – feirante
-7. Internet desligada por uma semana – gamer
-Depois: criar 10 ideias novas no mesmo estilo (um tema bíblico/histórico respeitoso a cada 4–5 vídeos).
+## Próximos temas (em ordem) — sempre com contador
+1. Dinossauros não extintos (o asteroide errou) – paleontólogo – contador "DISTÂNCIA DO ASTEROIDE" passando reto, depois "ANOS DESDE 66 MI"
+2. Meteoro de 1 km caindo no Atlântico – surfista – "ALTURA DA ONDA" (valores de estudos reais)
+3. Manuscritos do Mar Morto nunca encontrados – pastor de ovelhas – (TESTE dos temas bíblicos; contador "ANOS ESCONDIDOS")
+4. Supervulcão de Yellowstone entrando em erupção – guarda-florestal – "CINZAS CAINDO (cm)" / "TEMPERATURA GLOBAL"
+5. Tempestade solar como a de 1859 hoje – eletricista – "APARELHOS FUNCIONANDO %"
+6. Terra perdendo o campo magnético – piloto de avião – "PROTEÇÃO MAGNÉTICA %"
+7. Você caindo num buraco negro – astronauta – "DISTÂNCIA DO HORIZONTE DE EVENTOS"
+8. Internet desligada por uma semana – gamer – "HORAS SEM INTERNET"
+Depois: criar 10 ideias novas no mesmo estilo (catástrofe/sobrevivência com contador).
 
 ## Formato "Conselho" para decisões
 Quando o dono fizer uma pergunta de decisão ("Faço isso?"), responda como um conselho de 5 conselheiros, sem concordar só para agradar:

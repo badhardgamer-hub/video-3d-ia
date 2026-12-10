@@ -250,6 +250,34 @@ function bean(x,y,sc,o={}){
 }
 
 /* ---------- 2D: UI bits ---------- */
+/* ---------- CONTADOR fixo no topo (estilo "Distância da Lua: 384.400 km") ----------
+   hud(s,{label,from,to,t0,t1,unit,dec,status,color,ease})
+   - label: texto pequeno em cima ("DISTÂNCIA DA LUA")
+   - valor anima de 'from' até 'to' entre os segundos t0 e t1 (pode chamar várias vezes por etapa)
+   - status: texto embaixo ("NORMAL", "CAINDO", "IMPACTO"); color: cor do número
+   Fica visível do 1º ao último quadro. */
+function fmtNum(v,dec=0){const n=Math.abs(v).toFixed(dec).split('.');n[0]=n[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return(v<0?'-':'')+n.join(',')}
+function hud(s,o){const{label='',from=0,to=0,t0=0,t1=1,unit='',dec=0,status='',color='#5fe08a',ease=x=>x,value=null,y=170}=o;
+  const k=ease(cl((s-t0)/Math.max(.001,t1-t0)));const v=value!==null?value:from+(to-from)*k;
+  const num=(typeof v==='string')?v:fmtNum(v,dec)+(unit?' '+unit:'');
+  ctx.save();ctx.font=`900 78px ${FONT}`;const w=Math.max(560,ctx.measureText(num).width+120),h=196;
+  ctx.fillStyle='rgba(20,24,36,.82)';rr(540-w/2,y-80,w,h,26);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.16)';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+  txt(label,540,y-50,{size:28,sw:0,fill:'#c9d2e6',weight:800});
+  const pulse=(color!=='#5fe08a')?1+.03*Math.sin(s*14):1;ctx.save();ctx.translate(540,y+10);ctx.scale(pulse,pulse);txt(num,0,0,{size:78,sw:10,fill:color,weight:900});ctx.restore();
+  if(status)txt(status,540,y+80,{size:30,sw:8,fill:color==='#5fe08a'?'#ffffff':color,weight:900});}
+/* GRITO / onomatopeia grande ("AAAII!", "SOCORRO!") com estalo */
+function shout(t,x,y,s,t0,dur=.9,o={}){const ls=s-t0;if(ls<0||ls>dur)return;const k=bo(cl(ls/.18));const a=cl((dur-ls)/.15);
+  ctx.save();ctx.globalAlpha=a;ctx.translate(x+R(Math.floor(ls*30))()*8-4,y);ctx.rotate(o.rot??-.08);ctx.scale(k,k);
+  txt(t,0,0,{size:o.size||120,fill:o.fill||'#ffd23f',sw:22,weight:900});ctx.restore()}
+/* FRASE curta no centro-alto (uma ideia por cena; palavra-chave em amarelo na 2ª linha) */
+function frase(l1,l2,s,t0,t1,y=370){if(s<t0||s>t1)return;const a=cl((s-t0)/.12)*cl((t1-s)/.12);
+  txt(l1,540,y,{size:58,alpha:a,sw:12});if(l2)txt(l2,540,y+70,{size:58,alpha:a,fill:'#ffd23f',sw:12})}
+/* FINAL com escolha: pergunta de duas opções + "COMENTA ↓" + "Segue @ofc_e_se" */
+function escolha(pergunta1,pergunta2,s,t0){const ls=s-t0;if(ls<0)return;const k=bo(cl(ls/.35));
+  ctx.save();ctx.translate(540,330);ctx.scale(k,k);txt(pergunta1,0,0,{size:70,sw:14});txt(pergunta2,0,84,{size:70,fill:'#ffd23f',sw:14});ctx.restore();
+  if(ls>.6){const b=1+.06*Math.sin(ls*8);ctx.save();ctx.translate(540,1560);ctx.scale(b,b);txt('COMENTA ↓',0,0,{size:72,fill:'#ffd23f',sw:14,weight:900});ctx.restore();
+    txt('Segue @ofc_e_se pro próximo E se',540,1650,{size:40,sw:9})}}
+
 function txt(t,x,y,o={}){const{size=64,fill='#fff',stroke=INK,sw=12,align='center',weight=800,alpha=1}=o;
   ctx.save();ctx.globalAlpha=alpha;ctx.font=`${weight} ${size}px ${FONT}`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';
   if(sw){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.strokeText(t,x,y)}ctx.fillStyle=fill;ctx.fillText(t,x,y);ctx.restore()}
