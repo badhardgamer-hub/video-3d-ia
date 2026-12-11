@@ -3,3 +3,4 @@
 2026-12-09 – Jerusalém no tempo de Jesus – Marcus carpinteiro do séc. 1 (motor/temas/jerusalem.js)
 2026-12-10 – Mudança de formato: contador no topo (hud), escalada de tragédia, Marcus na ação com gritos, final com escolha + COMENTA. Lista de temas trocada para catástrofe/sobrevivência. Regra: se o Mar Morto também for mal, tirar temas bíblicos.
 2026-12-10 – Motor turbinado (motor/turbo.js): luz/sombras suaves, névoa, brilho, desfoque, tremor, fumaça, poeira, destroços, água, onda, cidade em blocos, Terra realista, poses novas do Marcus. Demo: temas/demo_turbo.js
+2026-12-11 – Dinossauros não extintos (o asteroide errou) – Marcus paleontólogo (motor/temas/dinossauros.js; voz ElevenLabs 800 créditos)
