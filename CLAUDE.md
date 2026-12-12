@@ -25,7 +25,8 @@ Ideia central: **uma tragédia/situação que PIORA sem parar, vivida na pele pe
 4. **Escalada**: cada cena 3–5 s PIOR que a anterior. Sem aula, sem explicação longa: mostrar acontecendo.
 5. **Marcus vive a ação**: corre, cai, é arrastado, se esconde, reage com medo/humor. Gritos grandes com `shout()` ("AAAII!", "SOCORRO!") 2–3 vezes por vídeo. Uma piada/objeto que volta no final (callback).
 6. **Texto curto**: uma frase por cena com `frase(l1,l2,...)` no alto (palavra-chave em amarelo na 2ª linha) + legenda embaixo palavra por palavra continua.
-7. **Final com ESCOLHA**: `escolha('E você, ia fugir','ou ia ficar?',s,t0)` — pergunta de duas opções fáceis de responder + "COMENTA ↓" + "Segue @ofc_e_se pro próximo E se". Depois o encerramento com Marcus acenando.
+7. **Final com ESCOLHA + PROMESSA DO PRÓXIMO**: `escolha('E você, ia fugir','ou ia ficar?',s,t0,'UM METEORO NO ATLÂNTICO 🌊')` — pergunta de duas opções + "COMENTA ↓" + "SEGUE PRA VER O PRÓXIMO:" com o **tema do próximo vídeo da lista** (curto, em maiúsculas). A narração também fala: "Segue pra ver o próximo: [tema]". Depois o encerramento com Marcus acenando. A descrição do Instagram termina com a mesma promessa.
+   (Motivo: o vídeo dos dinossauros, 11/12, teve 1.001 views e 28 curtidas em 12 h, mas quase nenhum seguidor novo.)
 - Duração 40–60 s (pode passar se a escalada segurar). Texto ~110–150 palavras, frases curtas.
 - Fatos conferidos na web; o que é imaginação fica claro. Nada de exagero científico (o contador também).
 - Temas preferidos: catástrofe, sobrevivência, espaço, natureza extrema. História só se tiver perigo/ação.
