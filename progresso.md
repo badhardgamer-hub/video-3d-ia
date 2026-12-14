@@ -5,3 +5,4 @@
 2026-12-10 – Motor turbinado (motor/turbo.js): luz/sombras suaves, névoa, brilho, desfoque, tremor, fumaça, poeira, destroços, água, onda, cidade em blocos, Terra realista, poses novas do Marcus. Demo: temas/demo_turbo.js
 2026-12-11 – Dinossauros não extintos (o asteroide errou) – Marcus paleontólogo (motor/temas/dinossauros.js; voz ElevenLabs 800 créditos)
 2026-12-11 – Dinossauros (formato novo): 1.001 views, 28 curtidas em 12 h (Jerusalém teve 5). Poucos seguidores novos → final agora promete o próximo tema.
+2026-12-14 – Meteoro de 1 km no Atlântico (tsunami) – Marcus surfista (motor/temas/meteoro_atlantico.js; voz ElevenLabs 767 créditos; contador ALTURA DA ONDA 1,5 m → 100 m, simulação Ward & Asphaug 2003)
