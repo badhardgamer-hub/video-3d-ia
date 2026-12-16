@@ -37,7 +37,7 @@ const _pp=document.createElement('canvas');_pp.width=W/4;_pp.height=H/4;const _p
 function turboBlit(sc,cam,o={}){const{s=0,bloom=.35,blur=0,vinheta=.45,cor=null,corForca=.18,tremor=0,grao=.035}=o;
   renderer.render(sc,cam);
   const sh=tremor?[tremor*Math.sin(s*71)*14,tremor*Math.cos(s*63)*14]:[0,0];
-  ctx.save();ctx.translate(sh[0],sh[1]);if(tremor)ctx.scale(1+tremor*.03,1+tremor*.03);
+  ctx.save();if(tremor){const z=1+tremor*.034;ctx.translate(W/2+sh[0],H/2+sh[1]);ctx.scale(z,z);ctx.translate(-W/2,-H/2)}
   ctx.filter=blur?`blur(${blur}px)`:'none';ctx.drawImage(glc,blur?-blur*2:0,blur?-blur*2:0,W+(blur?blur*4:0),H+(blur?blur*4:0));ctx.filter='none';
   if(bloom>0){_px.filter='brightness(1.6) contrast(2.2)';_px.clearRect(0,0,W/4,H/4);_px.drawImage(glc,0,0,W/4,H/4);_px.filter='none';
     ctx.globalCompositeOperation='screen';ctx.globalAlpha=bloom;ctx.filter='blur(14px)';ctx.drawImage(_pp,0,0,W,H);ctx.filter='none';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}

@@ -276,15 +276,15 @@ function shout(t,x,y,s,t0,dur=.9,o={}){const ls=s-t0;if(ls<0||ls>dur)return;cons
   txt(t,0,0,{size:o.size||120,fill:o.fill||'#ffd23f',sw:22,weight:900});ctx.restore()}
 /* FRASE curta no centro-alto (uma ideia por cena; palavra-chave em amarelo na 2ª linha) */
 function frase(l1,l2,s,t0,t1,y=370){if(s<t0||s>t1)return;const a=cl((s-t0)/.12)*cl((t1-s)/.12);
-  txt(l1,540,y,{size:58,alpha:a,sw:12});if(l2)txt(l2,540,y+70,{size:58,alpha:a,fill:'#ffd23f',sw:12})}
+  txt(l1,540,y,{size:58,alpha:a,sw:12,max:980});if(l2)txt(l2,540,y+70,{size:58,alpha:a,fill:'#ffd23f',sw:12,max:980})}
 /* FINAL com escolha: pergunta de duas opções + "COMENTA ↓" + "Segue @ofc_e_se" */
 function escolha(pergunta1,pergunta2,s,t0,proximo){const ls=s-t0;if(ls<0)return;const k=bo(cl(ls/.35));
   ctx.save();ctx.translate(540,330);ctx.scale(k,k);txt(pergunta1,0,0,{size:70,sw:14});txt(pergunta2,0,84,{size:70,fill:'#ffd23f',sw:14});ctx.restore();
   if(ls>.6){const b=1+.06*Math.sin(ls*8);ctx.save();ctx.translate(540,1560);ctx.scale(b,b);txt('COMENTA ↓',0,0,{size:72,fill:'#ffd23f',sw:14,weight:900});ctx.restore();
     if(proximo){txt('SEGUE PRA VER O PRÓXIMO:',540,1650,{size:40,sw:9});txt(proximo,540,1712,{size:48,sw:11,fill:'#ffd23f'})}else txt('Segue @ofc_e_se pro próximo E se',540,1650,{size:40,sw:9})}}
 
-function txt(t,x,y,o={}){const{size=64,fill='#fff',stroke=INK,sw=12,align='center',weight=800,alpha=1}=o;
-  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${weight} ${size}px ${FONT}`;ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';
+function txt(t,x,y,o={}){const{size=64,fill='#fff',stroke=INK,sw=12,align='center',weight=800,alpha=1,max=0}=o;
+  ctx.save();ctx.globalAlpha=alpha;ctx.font=`${weight} ${size}px ${FONT}`;if(max){const w=ctx.measureText(t).width;if(w>max)ctx.font=`${weight} ${size*max/w}px ${FONT}`}ctx.textAlign=align;ctx.textBaseline='middle';ctx.lineJoin='round';
   if(sw){ctx.strokeStyle=stroke;ctx.lineWidth=sw;ctx.strokeText(t,x,y)}ctx.fillStyle=fill;ctx.fillText(t,x,y);ctx.restore()}
 function pill(t,x,y,p,o={}){if(p<=0)return;const{size=52,bg='#0f1426',fg='#fff',dot=null,pad=64,alpha=1}=o;
   ctx.save();ctx.font=`800 ${size}px ${FONT}`;const tw=ctx.measureText(t).width+(dot?size*.9:0);const w=tw+pad,h=size*1.8;

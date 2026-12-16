@@ -64,7 +64,7 @@ Ideia central: **uma tragédia/situação que PIORA sem parar, vivida na pele pe
 - Codificar: `ffmpeg -framerate 30 -i frames/f%05d.jpg -i mix.wav ... -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k`.
 
 ## Vídeos já feitos
-Terra parasse de girar · Sol sumisse · Terra com anéis · Gelo derretesse · Gravidade metade · Terra sem inclinação · Oxigênio 35% · Ar sumisse 5 s · Terra 10× mais rápida · Buraco atravessando a Terra · Duas Luas · Egito com eletricidade · Pangeia · Roma nunca caiu · Zero não existisse · Brasil holandês · Jerusalém no tempo de Jesus.
+Terra parasse de girar · Sol sumisse · Terra com anéis · Gelo derretesse · Gravidade metade · Terra sem inclinação · Oxigênio 35% · Ar sumisse 5 s · Terra 10× mais rápida · Buraco atravessando a Terra · Duas Luas · Egito com eletricidade · Pangeia · Roma nunca caiu · Zero não existisse · Brasil holandês · Jerusalém no tempo de Jesus · Dinossauros não extintos · Meteoro no Atlântico · Manuscritos do Mar Morto.
 O histórico com datas fica em `progresso.md`; as cenas de cada vídeo ficam em `motor/temas/`.
 
 ## Próximos temas (em ordem) — sempre com contador
